@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ostoja Kębłowo — Przytulne Noclegi k. Wejherowa</title>
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/tMqXkzvS/627656090-122158570604910614-5855120841106632056-n.jpg" />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Nunito:ital,wght@0,300..600;1,300..600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Color Palette & Custom Styles */
+    :root {
+      --forest: #1e3a2a;
+      --forest-mid: #2a4a33;
+      --forest-light: #344d3a;
+      --moss: #4a6b4a;
+      --sand: #c4a97d;
+      --sand-dark: #a8895a;
+      --sand-light: #dfc9a0;
+      --bark: #5c3d1e;
+      --birch: #f8f4ee;
+      --sky: #f0f5f0;
+      --mist: #d8e0d8;
+      --text-forest: #3a4a3a;
+      --text-muted-light: #6a7a6a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      background-color: var(--birch);
+      color: var(--text-forest);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Wood Grain Texture */
+    .grain-dark {
+      background-image:
+        repeating-linear-gradient(170deg, rgba(196,169,125,0.022) 0px, rgba(196,169,125,0.022) 1px, transparent 1px, transparent 34px),
+        repeating-linear-gradient(160deg, rgba(196,169,125,0.012) 0px, rgba(196,169,125,0.012) 1px, transparent 1px, transparent 52px);
+    }
+    .grain-light {
+      background-image:
+        repeating-linear-gradient(170deg, rgba(92,61,30,0.018) 0px, rgba(92,61,30,0.018) 1px, transparent 1px, transparent 34px);
+    }
+    .grain-noise {
+      background-image: repeating-radial-gradient(circle at 0 0, rgba(92,61,30,0.015) 0px, rgba(92,61,30,0.015) 1px, transparent 1px, transparent 28px);
+    }
+
+    /* Common layout classes */
+    .container-large {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 991px) {
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Fraunces', serif;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(30, 58, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(196, 169, 125, 0.35);
+      transition: box-shadow 0.35s ease;
+    }
+
+    header.navbar-scrolled {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--sand);
+    }
+
+    .logo-text-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      color: rgba(248, 244, 238, 0.6);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      color: rgba(248, 244, 238, 0.85);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sand);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--sand);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Mobile Hamburger */
+    .mobile-nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 28px;
+      height: 20px;
+      position: relative;
+      z-index: 1010;
+    }
+
+    .mobile-nav-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--sand);
+      position: absolute;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .mobile-nav-toggle span:nth-child(1) { top: 0; }
+    .mobile-nav-toggle span:nth-child(2) { top: 9px; }
+    .mobile-nav-toggle span:nth-child(3) { top: 18px; }
+
+    .mobile-nav-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    .mobile-nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-nav-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--forest);
+      z-index: 1005;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-nav-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-links-mobile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links-mobile a {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--birch);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links-mobile a:hover {
+      color: var(--sand);
+    }
+
+    .mobile-nav-overlay .pine-ornament {
+      margin-top: 1.5rem;
+      color: var(--sand);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-nav-toggle {
+        display: block;
+      }
+    }
+
+    /* Button styles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem 2.25rem;
+      font-family: 'Nunito', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      border-radius: 0 !important;
+      transition: all 0.35s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--sand);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sand-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(196, 169, 125, 0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--birch);
+      border: 1px solid var(--birch);
+      font-weight: 400;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--birch);
+      color: var(--forest);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(248, 244, 238, 0.2);
+    }
+
+    /* Section Badge & Ornaments */
+    .section-badge-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-rule {
+      width: 30px;
+      height: 1px;
+      background-color: var(--moss);
+    }
+
+    .badge-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      color: var(--moss);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    .pine-icon {
+      display: inline-block;
+      vertical-align: middle;
+      color: currentColor;
+    }
+
+    /* Wave Dividers */
+    .wave-container {
+      width: 100%;
+      height: 60px;
+      line-height: 0;
+      display: block;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .wave-container svg {
+      width: 100%;
+      height: 60px;
+      display: block;
+    }
+
+    /* Section Base Titles */
+    .section-title-dark {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--forest);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+
+    .section-title-light {
+      font-family: 'Fraunces', serif;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--birch);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    /* Watermark styling */
+    .watermark-pine {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.03;
+      color: var(--forest);
+      z-index: 1;
+    }
+
+    .watermark-letter {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.025;
+      color: var(--birch);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 42vw;
+      line-height: 1;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* IntersectionObserver scroll animations */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .animate-on-scroll.appeared {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
+
+    /* Custom Selection style */
+    ::selection {
+      background-color: var(--sand);
+      color: var(--forest);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--birch);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--moss);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--forest);
+    }
+
+
+    /* ========================================================
+       SECTIONS
+       ======================================================== */
+
+    /* 1. HERO SECTION */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8rem;
+      background-color: var(--forest);
+      background-image: 
+        linear-gradient(to bottom, rgba(30,58,42,0.35) 0%, rgba(30,58,42,0.65) 60%, rgba(30,58,42,0.92) 100%),
+        url('https://i.ibb.co/v83cZ2Z/619332904-122155745978910614-6993208603883001848-n.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 40% 35%, rgba(196,169,125,0.12), transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: repeating-linear-gradient(175deg, rgba(196,169,125,0.025), rgba(196,169,125,0.025) 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-ornament-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ornament-line-white {
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: rgba(248, 244, 238, 0.5);
+    }
+
+    .hero-pine {
+      color: var(--birch);
+      width: 18px;
+      height: 32px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.7);
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title-line-1 {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--birch);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 0.95;
+    }
+
+    .hero-title-line-2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      color: var(--sand);
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      margin-top: 0.5rem;
+    }
+
+    .hero-divider-sand {
+      width: 80px;
+      height: 1px;
+      background-color: var(--sand);
+      margin: 1.5rem auto;
+    }
+
+    .hero-tagline {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--birch);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtext {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.65);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(248, 244, 238, 0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* 2. WITAMY SECTION */
+    .witamy-section {
+      background-color: var(--birch);
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 0 5rem 0;
+    }
+
+    .witamy-img-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .photo-border-box {
+      border: 2px solid var(--forest);
+      padding: 0;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .witamy-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-caption {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-muted-light);
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .photo-caption-ornament {
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      border-left: 3px solid var(--sand);
+      padding-left: 1.25rem;
+    }
+
+    .feature-row-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+      margin-top: 0.1rem;
+    }
+
+    .feature-row-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--text-forest);
+      line-height: 1.6;
+    }
+
+    .feature-row-text strong {
+      font-weight: 600;
+    }
+
+    /* 3. NOCLEGI SECTION */
+    .noclegi-section {
+      background-color: var(--forest);
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 0;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 5rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid-cards {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .offer-card {
+      background-color: var(--forest-mid);
+      border-top: 3px solid var(--sand);
+      border-radius: 6px;
+      padding: 3rem 2.5rem;
+      transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .offer-card:hover {
+      background-color: var(--forest-light);
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(196, 169, 125, 0.25);
+    }
+
+    .card-icon-wrapper {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--sand);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.5rem;
+      color: var(--birch);
+      margin-bottom: 1rem;
+    }
+
+    .card-body {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: rgba(248, 244, 238, 0.72);
+      line-height: 1.8;
+    }
+
+    .reservation-promo {
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .promo-text {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--sand);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .promo-divider {
+      width: 60px;
+      height: 1px;
+      background-color: var(--sand);
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .promo-phone {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      color: white;
+      font-size: 2.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: inline-block;
+    }
+
+    .promo-phone:hover {
+      color: var(--sand);
+    }
+
+    /* 4. LOKALIZACJA SECTION */
+    .lokalizacja-section {
+      background-color: var(--birch);
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 0 5rem 0;
+    }
+
+    .location-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .loc-detail-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-left: 3px solid var(--forest);
+      padding-left: 1.25rem;
+    }
+
+    .loc-detail-icon {
+      font-size: 1.1rem;
+    }
+
+    .loc-detail-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: var(--text-forest);
+    }
+
+    .location-note {
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--text-muted-light);
+    }
+
+    .map-label {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 500;
+      color: var(--moss);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+
+    .map-frame-wrapper {
+      border: 2px solid var(--forest);
+      border-radius: 4px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .map-frame-wrapper iframe {
+      filter: saturate(0.6) hue-rotate(80deg) brightness(0.9);
+      display: block;
+    }
+
+    /* 5. KONTAKT SECTION */
+    .kontakt-section {
+      background-color: var(--forest);
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 0 8rem 0;
+    }
+
+    .kontakt-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(196,169,125,0.06), transparent 65%);
+      pointer-events: none;
+    }
+
+    .section-subtext-light {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(248, 244, 238, 0.65);
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .contact-box-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .contact-card {
+      border: 1px solid var(--sand);
+      padding: 3.5rem 3rem;
+      background-color: var(--forest-mid);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .thin-rule-sand {
+      width: 80px;
+      height: 1px;
+      background-color: var(--sand);
+      margin: 1.5rem auto;
+    }
+
+    .contact-phone {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--sand);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      text-decoration: none;
+      line-height: 1.2;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    .contact-phone:hover {
+      color: var(--sand-light);
+    }
+
+    .contact-email {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-email a {
+      color: rgba(248, 244, 238, 0.85);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-email a:hover {
+      color: var(--sand);
+    }
+
+    .contact-address {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.55);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-buttons-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .personal-note {
+      font-family: 'Nunito', sans-serif;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.4);
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* 6. FOOTER */
+    .main-footer {
+      background-color: #0f1e14;
+      border-top: 1px solid var(--sand);
+      padding: 5rem 2rem 4rem 2rem;
+      text-align: center;
+    }
+
+    .footer-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-pine {
+      color: var(--sand);
+      width: 18px;
+      height: 32px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-title {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--sand);
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.4);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .footer-contact-info {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.45);
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    .footer-contact-info a {
+      color: rgba(248, 244, 238, 0.55);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-contact-info a:hover {
+      color: var(--sand);
+    }
+
+    .footer-copy {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: rgba(248, 244, 238, 0.2);
+      font-size: 0.72rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Media query settings */
+    @media (max-width: 768px) {
+      .btn {
+        width: 100%;
+      }
+      .hero-section {
+        padding-bottom: 6rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .contact-card {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+
+    /* Motion reduction */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="#" class="logo-link">
+        <!-- Spruce Icon -->
+        <svg class="pine-icon" width="14" height="24" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+          <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+          <polygon points="9,16 1,28 17,28"/>
+          <polygon points="9,9 2,21 16,21"/>
+          <polygon points="9,2 3.5,15 14.5,15"/>
+        </svg>
+        <div class="logo-text-wrapper">
+          <span class="logo-text">Ostoja</span>
+          <span class="logo-sub">Kębłowo</span>
+        </div>
+      </a>
+      
+      <nav class="desktop-nav">
+        <ul class="nav-links">
+          <li><a href="#witamy">Witamy</a></li>
+          <li><a href="#noclegi">Noclegi</a></li>
+          <li><a href="#lokalizacja">Lokalizacja</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      
+      <button class="mobile-nav-toggle" aria-label="Menu" id="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION OVERLAY -->
+  <div class="mobile-nav-overlay" id="mobile-overlay">
+    <ul class="nav-links-mobile">
+      <li><a href="#witamy" class="mobile-link">Witamy</a></li>
+      <li><a href="#noclegi" class="mobile-link">Noclegi</a></li>
+      <li><a href="#lokalizacja" class="mobile-link">Lokalizacja</a></li>
+      <li><a href="#kontakt" class="mobile-link">Kontakt</a></li>
+    </ul>
+    <!-- Small Pine Tree Ornament -->
+    <svg class="pine-icon pine-ornament" width="18" height="32" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+      <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+      <polygon points="9,16 1,28 17,28"/>
+      <polygon points="9,9 2,21 16,21"/>
+      <polygon points="9,2 3.5,15 14.5,15"/>
+    </svg>
+  </div>
+
+
+  <main>
+    
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="hero-container">
+        
+        <div class="hero-ornament-row">
+          <span class="ornament-line-white"></span>
+          <svg class="pine-icon hero-pine" width="18" height="32" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+            <polygon points="9,16 1,28 17,28"/>
+            <polygon points="9,9 2,21 16,21"/>
+            <polygon points="9,2 3.5,15 14.5,15"/>
+          </svg>
+          <span class="ornament-line-white"></span>
+        </div>
+        
+        <p class="hero-eyebrow">KĘBŁOWO K. WEJHEROWA &middot; POMORZE</p>
+        
+        <h1 class="hero-title">
+          <span class="hero-title-line-1">Ostoja</span>
+          <span class="hero-title-line-2">KĘBŁOWO</span>
+        </h1>
+        
+        <div class="hero-divider-sand"></div>
+        
+        <p class="hero-tagline">Twoja cisza. Twój las. Twój odpoczynek.</p>
+        <p class="hero-subtext">Noclegi w sercu Kaszubskiego krajobrazu — cicho, przytulnie i blisko natury.</p>
+        
+        <div class="hero-buttons">
+          <a href="tel:602483914" class="btn btn-primary">Zadzwoń: 602 483 914</a>
+          <a href="mailto:grzegorz-stefanowski@wp.pl" class="btn btn-outline">Napisz do nas</a>
+        </div>
+        
+        <p class="hero-badge">📍 Wiejska 12, Kębłowo &middot; 84-242</p>
+      </div>
+
+      <!-- Organic Wave Divider: Birch on Green -->
+      <div class="wave-container" style="position: absolute; bottom: 0; left: 0;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#f8f4ee"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- 2. WITAMY SECTION -->
+    <section class="witamy-section grain-light grain-noise" id="witamy">
+      <!-- Watermark Background Pine -->
+      <svg class="watermark-pine" style="right: 5%; bottom: 10%; width: 180px; height: 320px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+        <polygon points="9,16 1,28 17,28"/>
+        <polygon points="9,9 2,21 16,21"/>
+        <polygon points="9,2 3.5,15 14.5,15"/>
+      </svg>
+
+      <div class="container-large two-col">
+        <!-- LEFT: Content -->
+        <div>
+          <div class="section-badge-wrapper animate-on-scroll">
+            <svg class="pine-icon" style="color: var(--forest); width: 14px; height: 24px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+              <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+              <polygon points="9,16 1,28 17,28"/>
+              <polygon points="9,9 2,21 16,21"/>
+              <polygon points="9,2 3.5,15 14.5,15"/>
+            </svg>
+            <span class="badge-rule"></span>
+            <span class="badge-text">WITAMY W OSTOI</span>
+          </div>
+
+          <h2 class="section-title-dark animate-on-scroll">
+            Miejsce, gdzie czas<br/>zwalnia.
+          </h2>
+
+          <p class="body-text-dark animate-on-scroll">
+            Ostoja Kębłowo to przytulny domek noclegowy położony w Kębłowie, zaledwie kilka kilometrów od Wejherowa. Otoczony ciszą, zielenią i kaszubskim krajobrazem — to idealne miejsce na weekendowy odpoczynek, rodzinny wyjazd lub romantyczną ucieczkę od miejskiego pośpiechu.
+          </p>
+
+          <div class="features-list animate-on-scroll">
+            <div class="feature-row">
+              <div class="feature-row-icon">🌲</div>
+              <div class="feature-row-text">
+                <strong>Cisza i natura</strong> — Z dala od miejskiego hałasu, w otoczeniu lasu.
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-row-icon">🏡</div>
+              <div class="feature-row-text">
+                <strong>Przytulny domek</strong> — Ciepło, komfortowo i po domowemu.
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-row-icon">📍</div>
+              <div class="feature-row-text">
+                <strong>Blisko Wejherowa</strong> — Kębłowo, zaledwie kilka minut od Wejherowa.
+              </div>
+            </div>
+          </div>
+
+          <div class="animate-on-scroll" style="margin-top: 1.5rem;">
+            <a href="tel:602483914" class="btn btn-primary">Sprawdź dostępność: 602 483 914</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Photo -->
+        <div class="witamy-img-wrapper animate-on-scroll delay-1">
+          <div class="photo-border-box">
+            <img src="https://i.ibb.co/v83cZ2Z/619332904-122155745978910614-6993208603883001848-n.jpg" alt="Domek Ostoja Kębłowo" class="witamy-img" loading="lazy" />
+          </div>
+          <p class="photo-caption">Domek Ostoja — Kębłowo k. Wejherowa</p>
+          <div class="photo-caption-ornament">
+            <svg class="pine-icon" style="color: var(--forest); width: 12px; height: 20px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+              <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+              <polygon points="9,16 1,28 17,28"/>
+              <polygon points="9,9 2,21 16,21"/>
+              <polygon points="9,2 3.5,15 14.5,15"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Wave Divider: Green on Birch -->
+      <div class="wave-container" style="margin-bottom: -1px; margin-top: 6rem;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,30 C360,0 720,60 1080,30 C1260,10 1380,50 1440,30 L1440,60 L0,60 Z" fill="#1e3a2a"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- 3. CZYM JEST OSTOJA (Noclegi) -->
+    <section class="noclegi-section grain-dark" id="noclegi">
+      <!-- Watermark Background Letter -->
+      <div class="watermark-letter" style="right: -5%; top: 10%;">O</div>
+
+      <div class="container-large">
+        <div class="section-badge-wrapper animate-on-scroll" style="justify-content: center;">
+          <svg class="pine-icon" style="color: var(--sand); width: 14px; height: 24px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+            <polygon points="9,16 1,28 17,28"/>
+            <polygon points="9,9 2,21 16,21"/>
+            <polygon points="9,2 3.5,15 14.5,15"/>
+          </svg>
+          <span class="badge-rule" style="background-color: var(--sand);"></span>
+          <span class="badge-text" style="color: var(--sand);">NOCLEGI</span>
+        </div>
+
+        <h2 class="section-title-light animate-on-scroll">
+          Odpoczynek w Kaszubskim sercu Pomorza
+        </h2>
+
+        <!-- Cards Grid -->
+        <div class="grid-cards">
+          <!-- Card 1 -->
+          <div class="offer-card animate-on-scroll">
+            <div class="card-icon-wrapper">🌲</div>
+            <h3 class="card-title">Blisko natury</h3>
+            <p class="card-body">Las, cisza i świeże powietrze tuż za progiem. Idealne miejsce na piesze spacery i grzybobranie.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="offer-card animate-on-scroll delay-1">
+            <div class="card-icon-wrapper">🏡</div>
+            <h3 class="card-title">Przytulny domek</h3>
+            <p class="card-body">Ciepłe wnętrze, wygodne łóżka i wszystko co potrzeba do udanego wypoczynku.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="offer-card animate-on-scroll delay-2">
+            <div class="card-icon-wrapper">📍</div>
+            <h3 class="card-title">Doskonała lokalizacja</h3>
+            <p class="card-body">Kębłowo koło Wejherowa — blisko Trójmiasta, a jednocześnie w spokoju kaszubskiej wsi.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="offer-card animate-on-scroll delay-3">
+            <div class="card-icon-wrapper">🤝</div>
+            <h3 class="card-title">Kontakt z gospodarzem</h3>
+            <p class="card-body">Bezpośredni kontakt z właścicielem — bez pośredników, z indywidualnym podejściem.</p>
+          </div>
+        </div>
+
+        <div class="reservation-promo animate-on-scroll">
+          <p class="promo-text">Zarezerwuj swój pobyt już dziś</p>
+          <div class="promo-divider"></div>
+          <a href="tel:602483914" class="promo-phone">602 483 914</a>
+        </div>
+      </div>
+
+      <!-- Organic Wave Divider: Birch on Green -->
+      <div class="wave-container" style="margin-bottom: -1px; margin-top: 6rem;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,40 C300,10 600,60 900,20 C1200,-20 1350,30 1440,40 L1440,60 L0,60 Z" fill="#f8f4ee"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- 4. LOKALIZACJA SECTION -->
+    <section class="lokalizacja-section grain-light grain-noise" id="lokalizacja">
+      <!-- Watermark Background Pine -->
+      <svg class="watermark-pine" style="left: 3%; top: 15%; width: 160px; height: 280px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+        <polygon points="9,16 1,28 17,28"/>
+        <polygon points="9,9 2,21 16,21"/>
+        <polygon points="9,2 3.5,15 14.5,15"/>
+      </svg>
+
+      <div class="container-large">
+        <div class="section-badge-wrapper animate-on-scroll" style="justify-content: center;">
+          <svg class="pine-icon" style="color: var(--forest); width: 14px; height: 24px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+            <polygon points="9,16 1,28 17,28"/>
+            <polygon points="9,9 2,21 16,21"/>
+            <polygon points="9,2 3.5,15 14.5,15"/>
+          </svg>
+          <span class="badge-rule"></span>
+          <span class="badge-text">LOKALIZACJA</span>
+        </div>
+
+        <h2 class="section-title-dark animate-on-scroll" style="text-align: center; margin-bottom: 4rem;">
+          Znajdziesz nas tutaj
+        </h2>
+
+        <div class="two-col">
+          <!-- LEFT: Address Info -->
+          <div class="animate-on-scroll">
+            <p class="body-text-dark" style="margin-bottom: 2rem;">
+              Ostoja Kębłowo mieści się przy ulicy Wiejskiej 12 w Kębłowie, gmina Wejherowo. To malownicza kaszubska wieś, otoczona lasami i spokojnym krajobrazem — idealna baza do odkrywania Pomorza.
+            </p>
+
+            <div class="location-details-list">
+              <div class="loc-detail-row">
+                <span class="loc-detail-icon">📍</span>
+                <span class="loc-detail-text">Wiejska 12, 84-242 Kębłowo</span>
+              </div>
+              <div class="loc-detail-row">
+                <span class="loc-detail-icon">🗺️</span>
+                <span class="loc-detail-text">Kębłowo koło Wejherowa, Woj. Pomorskie</span>
+              </div>
+              <div class="loc-detail-row">
+                <span class="loc-detail-icon">📞</span>
+                <span class="loc-detail-text">
+                  <a href="tel:602483914" style="color: var(--sand-dark); font-weight: 500; text-decoration: none;">602 483 914</a>
+                </span>
+              </div>
+              <div class="loc-detail-row">
+                <span class="loc-detail-icon">✉️</span>
+                <span class="loc-detail-text">
+                  <a href="mailto:grzegorz-stefanowski@wp.pl" style="color: var(--sand-dark); font-weight: 500; text-decoration: none;">grzegorz-stefanowski@wp.pl</a>
+                </span>
+              </div>
+            </div>
+
+            <p class="location-note">
+              Blisko Wejherowa, Redy i Trójmiasta — doskonała baza wypadowa na Kaszuby.
+            </p>
+
+            <div style="margin-top: 2rem;">
+              <a href="tel:602483914" class="btn btn-primary">Zadzwoń i zapytaj o termin</a>
+            </div>
+          </div>
+
+          <!-- RIGHT: Google Maps -->
+          <div class="animate-on-scroll delay-1">
+            <p class="map-label">DOMEK OSTOJA — KĘBŁOWO</p>
+            <div class="map-frame-wrapper">
+              <iframe 
+                src="https://maps.google.com/maps?q=Wiejska%2012,%20K%C4%99b%C5%82owo&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="320" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organic Wave Divider: Green on Birch -->
+      <div class="wave-container" style="margin-bottom: -1px; margin-top: 6rem;">
+        <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,20 C400,50 800,10 1100,40 C1280,55 1380,25 1440,20 L1440,60 L0,60 Z" fill="#1e3a2a"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- 5. KONTAKT SECTION -->
+    <section class="kontakt-section grain-dark" id="kontakt">
+      <div class="container-large">
+        <div class="section-badge-wrapper animate-on-scroll" style="justify-content: center;">
+          <svg class="pine-icon" style="color: var(--sand); width: 14px; height: 24px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+            <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+            <polygon points="9,16 1,28 17,28"/>
+            <polygon points="9,9 2,21 16,21"/>
+            <polygon points="9,2 3.5,15 14.5,15"/>
+          </svg>
+          <span class="badge-rule" style="background-color: var(--sand);"></span>
+          <span class="badge-text" style="color: var(--sand);">KONTAKT</span>
+        </div>
+
+        <h2 class="section-title-light animate-on-scroll" style="margin-bottom: 1rem;">
+          Zarezerwuj swój pobyt
+        </h2>
+        <p class="section-subtext-light animate-on-scroll">
+          Skontaktuj się bezpośrednio z gospodarzem — odpowiemy szybko.
+        </p>
+
+        <div class="contact-box-container">
+          <div class="contact-card animate-on-scroll">
+            <div class="contact-card-header">
+              <!-- Large Pine Ornament -->
+              <svg class="pine-icon" style="color: var(--birch); width: 24px; height: 40px; margin: 0 auto 1.5rem auto; display: block;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+                <polygon points="9,16 1,28 17,28"/>
+                <polygon points="9,9 2,21 16,21"/>
+                <polygon points="9,2 3.5,15 14.5,15"/>
+              </svg>
+              <div class="thin-rule-sand"></div>
+            </div>
+
+            <div class="contact-card-content">
+              <a href="tel:602483914" class="contact-phone">602 483 914</a>
+              <div class="thin-rule-sand" style="width: 60px;"></div>
+
+              <p class="contact-email">
+                <a href="mailto:grzegorz-stefanowski@wp.pl">grzegorz-stefanowski@wp.pl</a>
+              </p>
+
+              <p class="contact-address">
+                Wiejska 12, 84-242 Kębłowo &middot; k. Wejherowa
+              </p>
+
+              <div class="thin-rule-sand" style="width: 60px; margin-bottom: 2.5rem;"></div>
+
+              <div class="contact-buttons-stack">
+                <a href="tel:602483914" class="btn btn-primary" style="width: 100%;">📞 Zadzwoń: 602 483 914</a>
+                <a href="mailto:grzegorz-stefanowski@wp.pl" class="btn btn-outline" style="width: 100%; border-color: var(--sand); color: var(--sand);">✉️ Napisz: grzegorz-stefanowski@wp.pl</a>
+              </div>
+
+              <p class="personal-note">
+                Grzegorz — gospodarz &middot; Ostoja Kębłowo
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- 6. FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <!-- Spruce Ornament -->
+      <svg class="pine-icon footer-pine" width="18" height="32" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <rect x="7.5" y="26" width="3" height="6" rx="1"/>
+        <polygon points="9,16 1,28 17,28"/>
+        <polygon points="9,9 2,21 16,21"/>
+        <polygon points="9,2 3.5,15 14.5,15"/>
+      </svg>
+
+      <h3 class="footer-title">Ostoja Kębłowo</h3>
+      <p class="footer-eyebrow">Noclegi k. Wejherowa &middot; Kaszuby &middot; Pomorze</p>
+
+      <div class="thin-rule-sand" style="width: 80px; opacity: 0.3; margin: 1.5rem auto;"></div>
+
+      <p class="footer-contact-info">
+        Wiejska 12, Kębłowo &middot; <a href="tel:602483914">602 483 914</a> &middot; <a href="mailto:grzegorz-stefanowski@wp.pl">grzegorz-stefanowski@wp.pl</a>
+      </p>
+
+      <div class="thin-rule-sand" style="width: 60px; opacity: 0.3; margin: 1.5rem auto;"></div>
+
+      <p class="footer-copy">
+        &copy; 2026 Ostoja Kębłowo &mdash; Noclegi koło Wejherowa | Wszelkie prawa zastrzeżone
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 1. Navbar dynamic styling on scroll
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('navbar-scrolled');
+        } else {
+          header.classList.remove('navbar-scrolled');
+        }
+      });
+
+      // 2. Mobile Nav menu logic
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const overlay = document.getElementById('mobile-overlay');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      function toggleMobileMenu() {
+        menuBtn.classList.toggle('active');
+        overlay.classList.toggle('active');
+        if (overlay.classList.contains('active')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+
+      menuBtn.addEventListener('click', toggleMobileMenu);
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          menuBtn.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // 3. Scroll effects via IntersectionObserver
+      const animatedElements = document.querySelectorAll('.animate-on-scroll');
+      
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.08
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('appeared');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      animatedElements.forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>

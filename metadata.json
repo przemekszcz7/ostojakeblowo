@@ -1,0 +1,6 @@
+{
+  "name": "Ostoja Kębłowo",
+  "description": "Przytulne noclegi blisko Wejherowa na Kaszubach. Twój cichy zakątek w sercu natury.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
