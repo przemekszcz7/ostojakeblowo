@@ -245,6 +245,28 @@
       pointer-events: auto;
     }
 
+    .mobile-close-btn {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: var(--sand);
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.25s ease, transform 0.25s ease;
+      z-index: 1010;
+    }
+
+    .mobile-close-btn:hover {
+      color: var(--sand-light);
+      transform: scale(1.1);
+    }
+
     .nav-links-mobile {
       display: flex;
       flex-direction: column;
@@ -1092,6 +1114,14 @@
 
   <!-- MOBILE NAVIGATION OVERLAY -->
   <div class="mobile-nav-overlay" id="mobile-overlay">
+    <!-- Dedicated Close Button -->
+    <button class="mobile-close-btn" id="mobile-close-btn" aria-label="Zamknij menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
     <ul class="nav-links-mobile">
       <li><a href="#witamy" class="mobile-link">Witamy</a></li>
       <li><a href="#noclegi" class="mobile-link">Noclegi</a></li>
@@ -1519,6 +1549,16 @@
       }
 
       menuBtn.addEventListener('click', toggleMobileMenu);
+
+      // Close menu when dedicated close button is clicked
+      const closeMenuBtn = document.getElementById('mobile-close-btn');
+      if (closeMenuBtn) {
+        closeMenuBtn.addEventListener('click', () => {
+          menuBtn.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
 
       mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
