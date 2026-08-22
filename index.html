@@ -640,6 +640,49 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      width: 100%;
+    }
+
+    .cottages-duo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      width: 100%;
+    }
+
+    .cottage-duo-item {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .cottage-duo-item .photo-border-box {
+      border: 2px solid var(--forest);
+      padding: 0;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+      background-color: var(--forest);
+    }
+
+    .cottage-duo-label {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      background-color: rgba(30, 58, 42, 0.92);
+      color: var(--sand);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(196, 169, 125, 0.45);
+      border-radius: 2px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2;
     }
 
     .photo-border-box {
@@ -648,6 +691,7 @@
       width: 100%;
       aspect-ratio: 4 / 3;
       overflow: hidden;
+      position: relative;
     }
 
     .witamy-img {
@@ -655,7 +699,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
+      transition: transform 0.6s ease;
+    }
+
+    .cottage-duo-item:hover .witamy-img,
+    .photo-border-box:hover .witamy-img {
+      transform: scale(1.04);
     }
 
     .photo-caption {
@@ -663,8 +712,8 @@
       font-weight: 300;
       font-style: italic;
       color: var(--text-muted-light);
-      font-size: 0.8rem;
-      margin-top: 1rem;
+      font-size: 0.82rem;
+      margin-top: 0.65rem;
       text-align: center;
     }
 
@@ -732,10 +781,33 @@
       background-color: var(--forest-mid);
       border-top: 3px solid var(--sand);
       border-radius: 6px;
-      padding: 3rem 2.5rem;
+      padding: 2.25rem 2.25rem;
       transition: background-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
       position: relative;
       z-index: 2;
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      height: 200px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(196, 169, 125, 0.35);
+      position: relative;
+      background-color: var(--forest);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .offer-card:hover .card-img {
+      transform: scale(1.05);
     }
 
     .offer-card:hover {
@@ -1263,13 +1335,29 @@
           </div>
         </div>
 
-        <!-- RIGHT: Photo -->
+        <!-- RIGHT: Photos of both cottages -->
         <div class="witamy-img-wrapper animate-on-scroll delay-1">
-          <div class="photo-border-box">
-            <img src="https://i.ibb.co/v83cZ2Z/619332904-122155745978910614-6993208603883001848-n.jpg" alt="Domki Ostoja i Stajnia w Kębłowie" class="witamy-img" loading="lazy" />
+          <div class="cottages-duo-grid">
+            <!-- Domek Ostoja -->
+            <div class="cottage-duo-item">
+              <div class="photo-border-box">
+                <img src="https://i.ibb.co/v83cZ2Z/619332904-122155745978910614-6993208603883001848-n.jpg" alt="Domek Ostoja w Kębłowie" class="witamy-img" loading="lazy" />
+                <span class="cottage-duo-label">Domek Ostoja</span>
+              </div>
+              <p class="photo-caption">Domek Ostoja &mdash; przytulny zakątek w zieleni</p>
+            </div>
+
+            <!-- Domek Stajnia -->
+            <div class="cottage-duo-item">
+              <div class="photo-border-box">
+                <img src="https://i.ibb.co/ZRfN08Dp/775242541-1090178420360331-1841586958333980166-n.jpg" alt="Domek Stajnia w Kębłowie" class="witamy-img" loading="lazy" />
+                <span class="cottage-duo-label">Domek Stajnia</span>
+              </div>
+              <p class="photo-caption">Domek Stajnia &mdash; sielski klimat i wygoda</p>
+            </div>
           </div>
-          <p class="photo-caption">Domki Ostoja i Stajnia — Kębłowo k. Wejherowa</p>
-          <div class="photo-caption-ornament">
+
+          <div class="photo-caption-ornament" style="margin-top: 1rem;">
             <svg class="pine-icon" style="color: var(--forest); width: 12px; height: 20px;" viewBox="0 0 18 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
               <rect x="7.5" y="26" width="3" height="6" rx="1"/>
               <polygon points="9,16 1,28 17,28"/>
@@ -1315,6 +1403,9 @@
         <div class="grid-cards">
           <!-- Card 1: Domek Ostoja -->
           <div class="offer-card animate-on-scroll">
+            <div class="card-img-wrapper">
+              <img src="https://i.ibb.co/v83cZ2Z/619332904-122155745978910614-6993208603883001848-n.jpg" alt="Domek Ostoja — Kębłowo" class="card-img" loading="lazy" />
+            </div>
             <span class="cottage-badge">DOMEK OSTOJA</span>
             <div class="card-icon-wrapper">🏡</div>
             <h3 class="card-title">Domek Ostoja</h3>
@@ -1322,6 +1413,9 @@
           </div>
           <!-- Card 2: Domek Stajnia -->
           <div class="offer-card animate-on-scroll delay-1">
+            <div class="card-img-wrapper">
+              <img src="https://i.ibb.co/ZRfN08Dp/775242541-1090178420360331-1841586958333980166-n.jpg" alt="Domek Stajnia — Kębłowo" class="card-img" loading="lazy" />
+            </div>
             <span class="cottage-badge">DOMEK STAJNIA</span>
             <div class="card-icon-wrapper">🐎</div>
             <h3 class="card-title">Domek Stajnia</h3>
